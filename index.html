@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVG Drawing Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        svg {
+            border: 2px solid black;
+            background-color: #f9f9f9;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Interactive SVG Drawing Tool</h2>
+<p>Click and drag the mouse to draw</p>
+
+<svg id="drawingArea" width="600" height="400"></svg>
+
+<script>
+    const svg = document.getElementById("drawingArea");
+
+    let isDrawing = false;
+    let path;
+    let pathData = "";
+
+    // Mouse down → start drawing
+    svg.addEventListener("mousedown", function (event) {
+        isDrawing = true;
+
+        const x = event.offsetX;
+        const y = event.offsetY;
+
+        pathData = `M ${x} ${y}`;
+        path = document.createElementNS("http://www.w3.org/2000/svg",
